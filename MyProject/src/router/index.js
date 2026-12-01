@@ -12,6 +12,7 @@ import Tenth from '../components/tenth.vue'
 import Eleventh from '../components/eleventh.vue'
 import Twelfth from '../components/twelfth.vue'
 import Thirteenth from '../components/thirteenth.vue'
+import Fourteenth from '../components/fourteenth.vue'
 
 const routes = [
   { path: '/OneMoreVue/MyProject/first',  name: 'first',  component: First },
@@ -27,6 +28,7 @@ const routes = [
   { path: '/OneMoreVue/MyProject/eleventh', name: 'eleventh', component: Eleventh },
   { path: '/OneMoreVue/MyProject/twelfth', name: 'twelfth', component: Twelfth },
   { path: '/OneMoreVue/MyProject/thirteenth', name: 'thirteenth', component: Thirteenth },
+  { path: '/OneMoreVue/MyProject/fourteenth', name: 'fourteenth', component: Fourteenth },
 ]
 
 const router = createRouter({

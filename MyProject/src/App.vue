@@ -91,6 +91,7 @@
       <router-link to="/OneMoreVue/MyProject/eleventh">Eleventh</router-link>
       <router-link to="/OneMoreVue/MyProject/twelfth">Twelfth</router-link>
       <router-link to="/OneMoreVue/MyProject/thirteenth">Thirteenth</router-link>
+      <router-link to="/OneMoreVue/MyProject/fourteenth">Fourteenth</router-link>
       <router-view />
     </div>
   </div>
