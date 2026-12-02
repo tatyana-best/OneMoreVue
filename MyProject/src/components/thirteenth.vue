@@ -160,7 +160,7 @@
 
 <template>
     <section class="snake-page" aria-label="Змейка">
-        <h3>Змейка</h3>
+        <h1 class="game-title">Змейка</h1>
         <p class="score-line">
             Счёт: <strong class="score">{{ score }}</strong>
             <span class="best">Рекорд: {{ best }}</span>
@@ -168,30 +168,35 @@
         <p v-if="over" class="status">{{ won ? 'Поле заполнено' : 'Игра окончена' }}</p>
         <p v-else-if="!running" class="status">Нажмите «Старт» или стрелку</p>
         <div
-            class="board"
-            :style="{ width: cols * cell + 'px', height: rows * cell + 'px' }"
-            :data-cols="cols"
-            :data-rows="rows"
-            :data-dir-x="dir.x"
-            :data-dir-y="dir.y"
-            :data-running="running ? '1' : '0'"
-            :data-over="over ? '1' : '0'"
+            class="board-frame"
+            :style="{ '--board-size': cols * cell + 'px', aspectRatio: cols + ' / ' + rows }"
         >
             <div
-                v-for="(seg, index) in snake"
-                :key="index"
-                class="seg"
-                :class="{ head: index === 0 }"
-                :style="cellStyle(seg)"
-                :data-x="seg.x"
-                :data-y="seg.y"
-            ></div>
-            <div
-                class="food"
-                :style="cellStyle(food)"
-                :data-x="food.x"
-                :data-y="food.y"
-            ></div>
+                class="board"
+                :style="{ width: cols * cell + 'px', height: rows * cell + 'px' }"
+                :data-cols="cols"
+                :data-rows="rows"
+                :data-dir-x="dir.x"
+                :data-dir-y="dir.y"
+                :data-running="running ? '1' : '0'"
+                :data-over="over ? '1' : '0'"
+            >
+                <div
+                    v-for="(seg, index) in snake"
+                    :key="index"
+                    class="seg"
+                    :class="{ head: index === 0 }"
+                    :style="cellStyle(seg)"
+                    :data-x="seg.x"
+                    :data-y="seg.y"
+                ></div>
+                <div
+                    class="food"
+                    :style="cellStyle(food)"
+                    :data-x="food.x"
+                    :data-y="food.y"
+                ></div>
+            </div>
         </div>
         <div class="actions">
             <button v-if="!running" type="button" class="start" @click="start">
@@ -209,13 +214,45 @@
     </section>
 </template>
 
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Unbounded:wght@700&display=swap');
+</style>
+
 <style scoped>
     .snake-page {
         --snake: hsla(160, 100%, 37%, 1);
         --snake-head: hsl(160, 100%, 26%);
         --food: #9b2335;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        width: 100%;
         margin-top: 12px;
         max-width: 100%;
+        text-align: center;
+    }
+
+    .game-title {
+        margin: 0 0 16px;
+        padding: 0 8px;
+        max-width: 100%;
+        font-family: "Unbounded", "Noto Sans Display", Inter, "Segoe UI", sans-serif;
+        font-size: clamp(2.75rem, 10vw, 4.5rem);
+        font-weight: 700;
+        line-height: 1.05;
+        letter-spacing: 0.03em;
+        color: var(--snake-head);
+        text-shadow: 0 1px 0 hsla(160, 100%, 100%, 0.35);
+    }
+
+    .game-title::after {
+        content: "";
+        display: block;
+        width: min(9rem, 42vw);
+        height: 3px;
+        margin: 12px auto 0;
+        border-radius: 999px;
+        background: linear-gradient(90deg, transparent, var(--snake), transparent);
     }
 
     .score-line {
@@ -232,6 +269,14 @@
         color: var(--color-text);
     }
 
+    .board-frame {
+        width: min(var(--board-size), 100%);
+        min-width: 0;
+        max-width: 100%;
+        container-type: inline-size;
+        overflow: hidden;
+    }
+
     .board {
         position: relative;
         border: 1px solid var(--snake);
@@ -241,6 +286,8 @@
             linear-gradient(to bottom, var(--color-border) 1px, transparent 1px);
         background-size: 22px 22px;
         border-radius: 4px;
+        transform: scale(calc(100cqw / var(--board-size)));
+        transform-origin: top left;
     }
 
     .seg,
@@ -269,6 +316,7 @@
 
     .actions {
         display: flex;
+        justify-content: center;
         gap: 8px;
         margin-top: 12px;
     }
@@ -318,6 +366,10 @@
         .snake-page {
             --snake-head: hsl(160, 80%, 62%);
             --food: #ff8a8a;
+        }
+
+        .game-title {
+            text-shadow: 0 0 22px hsla(160, 100%, 48%, 0.35);
         }
     }
 </style>
