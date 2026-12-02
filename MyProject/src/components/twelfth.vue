@@ -63,7 +63,7 @@ export default {
 
 <template>
     <div class="twelfth">
-        <h3>Крестики-нолики</h3>
+        <h1 class="game-title">Крестики-нолики</h1>
         <p class="status">{{ status }}</p>
         <div class="board">
             <button
@@ -82,6 +82,16 @@ export default {
 <style scoped>
 .twelfth {
     margin-top: 1rem;
+}
+
+.game-title {
+    margin: 0 0 0.85rem;
+    font-family: "Playfair Display", Georgia, "Times New Roman", serif;
+    font-size: 3.5rem;
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: 0.02em;
+    color: hsla(160, 100%, 37%, 1);
 }
 
 .status {
