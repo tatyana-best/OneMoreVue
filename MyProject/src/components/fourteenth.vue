@@ -150,8 +150,8 @@ export default {
 </script>
 
 <template>
-    <section class="tetris" aria-label="Fourteenth">
-        <h2 class="tetris-title">Fourteenth</h2>
+    <section class="tetris" aria-label="Tetris">
+        <h2 class="tetris-title">Tetris</h2>
         <div class="tetris-layout">
             <div class="board-wrap">
                 <div class="board" data-testid="board" role="grid" aria-label="Playfield">
@@ -214,8 +214,44 @@ export default {
 }
 
 .tetris-title {
-    margin-bottom: 0.75rem;
-    color: var(--color-heading);
+    display: block;
+    width: fit-content;
+    max-width: 100%;
+    margin: 0 0 0.9rem;
+    font-size: clamp(2rem, 10vw, 3.5rem);
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    line-height: 1;
+    text-transform: uppercase;
+    color: hsl(160, 100%, 24%);
+    padding-bottom: 0.4rem;
+    background-image: linear-gradient(
+        90deg,
+        #3ec6c6 0%,
+        #5b8def 18%,
+        #a06cd5 36%,
+        #e15b64 54%,
+        #ef8a3a 72%,
+        #e6b34d 86%,
+        #5cbf6a 100%
+    );
+    background-repeat: no-repeat;
+    background-size: 100% 5px;
+    background-position: left bottom;
+}
+
+@media (prefers-color-scheme: dark) {
+    .tetris-title {
+        color: hsl(160, 75%, 62%);
+        text-shadow: 0 0 18px hsla(160, 100%, 37%, 0.35);
+    }
+}
+
+@media (max-width: 380px) {
+    .tetris-title {
+        letter-spacing: 0.08em;
+        font-size: clamp(1.75rem, 12vw, 2.4rem);
+    }
 }
 
 .tetris-layout {
